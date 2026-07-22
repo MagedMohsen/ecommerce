@@ -1,0 +1,4 @@
+<div class="form-header">
+    <input #input type="text" placeholder="Search for products..." (keyup.enter)="doSearch(input.value)" class="au-input au-input-xl"/>
+    <button (click)="doSearch(input.value)" class="au-btn-submit">Search</button>
+</div>
