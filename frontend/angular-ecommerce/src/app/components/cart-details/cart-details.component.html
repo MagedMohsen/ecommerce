@@ -1,0 +1,58 @@
+<div class="main-content">
+    <div class="section__content section__content--p30">
+        <div class="container-fluid">
+            <div *ngIf="cartItems.length>0">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th width="20%">Image</th>
+                            <th width="50%">Name</th>
+                            <th width="30%"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let cartItem of cartItems">
+                            <td><img src="{{cartItem.imageUrl}}" alt="{{cartItem.name}}" class="cart-item-image"></td>
+                            <td>
+                                <p>{{cartItem.name}}</p>
+                                <p>{{cartItem.unitPrice | currency:'USD':true}}</p>
+                            </td>
+                            <td>
+                                <label>Quantity:</label>
+                                <div class="row no-gutters">
+                                    <div class="col">
+                                        <button (click)="incrementQuantity(cartItem)" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i></button>
+                                    </div>
+                                    <div class="col ml-4 mr-4">
+                                        {{cartItem.quantity}}
+                                    </div>
+                                    <div class="col">
+                                        <button (click)="decrementQuantity(cartItem)" class="btn btn-primary btn-sm"><i class="fa fa-minus"></i></button>
+                                    </div>
+                                    <div class="col">
+                                        <button (click)="remove(cartItem)" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                                    </div>
+                                    <div class="col-8"></div>
+                                </div>
+                                <p>Subtotal: {{cartItem.quantity * cartItem.unitPrice | currency:'USD':true}}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2" class="text-right">
+                                <p>Total Quantity: {{ totalQuantity }}</p>
+                                <p>Shipping: FREE</p>
+                                <strong>Total Price:</strong>{{ totalPrice | currency:'USD':true }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div *ngIf="cartItems.length==0" class="main-content text-center">
+                <img src="assets/images/empty-cart.png" alt="empty cart" class="img-responsive">
+                <br>
+                <a routerLink="/products" class="btn btn-primary">Back to Products</a>
+            </div>
+        </div>
+    </div>
+</div>
